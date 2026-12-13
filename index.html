@@ -7,42 +7,43 @@
     <title>Airpath — Personal Flight Logbook</title>
     <meta name="description"
         content="A quiet, fast logbook to record your past flights and organize upcoming trips. Built for travelers who care about their flight history." />
+    <meta name="theme-color" content="#F9F9F7" />
+    <link rel="canonical" href="https://airpath.app/" />
+
+    <!-- Favicons & App Manifest -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
 
     <!-- Open Graph / Social -->
+    <meta property="og:site_name" content="Airpath" />
     <meta property="og:title" content="Airpath — Personal Flight Logbook" />
     <meta property="og:description"
         content="Record past flights, track upcoming trips, and visualize your travel history without social clutter." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://airpath.app" />
+    <meta property="og:url" content="https://airpath.app/" />
+    <meta property="og:image" content="https://airpath.app/icon-512-maskable.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Airpath app icon" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Airpath — Personal Flight Logbook" />
+    <meta name="twitter:description"
+        content="Record past flights, track upcoming trips, and visualize your travel history without social clutter." />
+    <meta name="twitter:image" content="https://airpath.app/icon-512-maskable.png" />
 
     <!-- Fonts: Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap"
         rel="stylesheet" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        paper: '#F9F9F7',
-                        ink: '#141413',
-                        muted: '#666662',
-                        line: '#E4E4E0',
-                        signal: '#2563EB', // Cobalt Blue
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Compiled Styles -->
+    <link rel="stylesheet" href="/styles.css" />
 </head>
 
 <body class="bg-paper text-ink antialiased selection:bg-signal/15 selection:text-signal">
@@ -51,13 +52,14 @@
     <header class="border-b border-line">
         <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="/" class="flex items-center gap-2.5 font-medium tracking-tight text-sm">
-                <span class="w-2 h-2 rounded-full bg-signal"></span>
+                <span class="w-2 h-2 rounded-full bg-signal" aria-hidden="true"></span>
                 <span>AIRPATH</span>
             </a>
-            <div class="flex items-center gap-6 text-xs font-mono text-muted">
+            <nav aria-label="Primary" class="flex items-center gap-6 text-xs font-mono text-muted">
                 <span class="hidden sm:inline">STATUS: IN DEVELOPMENT</span>
-                <a href="#notify" class="text-ink hover:text-signal transition-colors">EARLY ACCESS →</a>
-            </div>
+                <a href="#notify" class="text-ink hover:text-signal transition-colors">EARLY ACCESS <span
+                        aria-hidden="true">→</span></a>
+            </nav>
         </div>
     </header>
 
@@ -77,9 +79,9 @@
                 </p>
             </div>
 
-            <!-- Generic Visual: Minimalist Flight Log Specimen (Replaces fake screenshots) -->
-            <div
-                class="mt-14 border border-line bg-white rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <!-- Minimalist Flight Log Specimen -->
+            <div role="region" aria-label="Sample flight logbook"
+                class="mt-14 border border-line bg-white rounded-lg overflow-hidden shadow-[0_1px_2px_rgba(0,0,0,0.03)] tabular-nums">
                 <!-- Specimen Header -->
                 <div
                     class="px-5 py-3 border-b border-line bg-paper/60 flex items-center justify-between text-[11px] font-mono text-muted">
@@ -91,71 +93,76 @@
                     </div>
                 </div>
 
-                <!-- Upcoming Flight Row -->
-                <div
-                    class="p-5 sm:p-6 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="flex items-center gap-5">
-                        <div class="w-20">
-                            <span
-                                class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded bg-signal/10 text-signal font-medium">
-                                <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
-                                UPCOMING
-                            </span>
+                <ul class="divide-y divide-line">
+                    <!-- Upcoming Flight Row -->
+                    <li
+                        class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-5">
+                            <div class="w-20">
+                                <span
+                                    class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded bg-signal/10 text-signal font-medium">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true"></span>
+                                    UPCOMING
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-3 font-mono">
+                                <span class="text-lg sm:text-xl font-medium text-ink">BNE</span>
+                                <span class="sr-only">to</span>
+                                <span class="text-muted text-xs" aria-hidden="true">────────</span>
+                                <span class="text-lg sm:text-xl font-medium text-ink">NRT</span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-3 font-mono">
-                            <span class="text-lg sm:text-xl font-medium text-ink">BNE</span>
-                            <span class="text-muted text-xs">────────</span>
-                            <span class="text-lg sm:text-xl font-medium text-ink">NRT</span>
+                        <div class="flex items-center justify-between sm:justify-end gap-6 text-xs font-mono text-muted">
+                            <span>QF 61 · A330-300</span>
+                            <span class="text-ink">IN 12 DAYS</span>
                         </div>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-end gap-6 text-xs font-mono text-muted">
-                        <span>QF 61 · A330-300</span>
-                        <span class="text-ink">IN 12 DAYS</span>
-                    </div>
-                </div>
+                    </li>
 
-                <!-- Past Flight Row 1 -->
-                <div
-                    class="p-5 sm:p-6 border-b border-line flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/40 transition-colors">
-                    <div class="flex items-center gap-5">
-                        <div class="w-20 text-[11px] font-mono text-muted">
-                            18 OCT 26
+                    <!-- Past Flight Row 1 -->
+                    <li
+                        class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/40 transition-colors">
+                        <div class="flex items-center gap-5">
+                            <time datetime="2026-10-18" class="w-20 text-[11px] font-mono text-muted">
+                                18 OCT 26
+                            </time>
+                            <div class="flex items-center gap-3 font-mono">
+                                <span class="text-base sm:text-lg font-medium text-ink">DPS</span>
+                                <span class="sr-only">to</span>
+                                <span class="text-line text-xs" aria-hidden="true">────────</span>
+                                <span class="text-base sm:text-lg font-medium text-ink">BNE</span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-3 font-mono">
-                            <span class="text-base sm:text-lg font-medium text-ink">DPS</span>
-                            <span class="text-line text-xs">────────</span>
-                            <span class="text-base sm:text-lg font-medium text-ink">BNE</span>
+                        <div class="flex items-center justify-between sm:justify-end gap-6 text-xs font-mono text-muted">
+                            <span>VA 50 · B737-8</span>
+                            <span>4,476 KM</span>
                         </div>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-end gap-6 text-xs font-mono text-muted">
-                        <span>VA 50 · B737-8</span>
-                        <span>4,476 KM</span>
-                    </div>
-                </div>
+                    </li>
 
-                <!-- Past Flight Row 2 -->
-                <div
-                    class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/40 transition-colors">
-                    <div class="flex items-center gap-5">
-                        <div class="w-20 text-[11px] font-mono text-muted">
-                            29 JUN 26
+                    <!-- Past Flight Row 2 -->
+                    <li
+                        class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-paper/40 transition-colors">
+                        <div class="flex items-center gap-5">
+                            <time datetime="2026-06-29" class="w-20 text-[11px] font-mono text-muted">
+                                29 JUN 26
+                            </time>
+                            <div class="flex items-center gap-3 font-mono">
+                                <span class="text-base sm:text-lg font-medium text-ink">CNS</span>
+                                <span class="sr-only">to</span>
+                                <span class="text-line text-xs" aria-hidden="true">────────</span>
+                                <span class="text-base sm:text-lg font-medium text-ink">BNE</span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-3 font-mono">
-                            <span class="text-base sm:text-lg font-medium text-ink">CNS</span>
-                            <span class="text-line text-xs">────────</span>
-                            <span class="text-base sm:text-lg font-medium text-ink">BNE</span>
+                        <div class="flex items-center justify-between sm:justify-end gap-6 text-xs font-mono text-muted">
+                            <span>JQ 931 · A320</span>
+                            <span>1,391 KM</span>
                         </div>
-                    </div>
-                    <div class="flex items-center justify-between sm:justify-end gap-6 text-xs font-mono text-muted">
-                        <span>JQ 931 · A320</span>
-                        <span>1,391 KM</span>
-                    </div>
-                </div>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <!-- Core Specs (Typographic Grid, no icon-cards) -->
-        <section class="border-t border-line">
+        <!-- Core Specs (Typographic Grid) -->
+        <section aria-label="Core features" class="border-t border-line">
             <div class="max-w-5xl mx-auto px-6 py-16 sm:py-24 grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
                 <div>
                     <p class="font-mono text-xs text-muted mb-3">01 / ARCHIVE</p>
@@ -187,11 +194,11 @@
         </section>
 
         <!-- Early Access / Waitlist -->
-        <section id="notify" class="border-t border-line bg-white">
+        <section id="notify" aria-labelledby="notify-heading" class="border-t border-line bg-white">
             <div
                 class="max-w-5xl mx-auto px-6 py-16 sm:py-24 flex flex-col md:flex-row md:items-center justify-between gap-8">
                 <div class="max-w-md">
-                    <h2 class="text-2xl font-medium tracking-tight text-ink mb-2">
+                    <h2 id="notify-heading" class="text-2xl font-medium tracking-tight text-ink mb-2">
                         Launching soon.
                     </h2>
                     <p class="text-sm text-muted leading-relaxed">
@@ -199,16 +206,22 @@
                     </p>
                 </div>
 
-                <!-- Replace action URL with Formspree, Basin, or your own API endpoint -->
-                <form action="#" method="POST" class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
-                    <label for="email" class="sr-only">Email address</label>
-                    <input id="email" name="email" type="email" required placeholder="you@domain.com"
-                        class="px-3.5 py-2.5 text-sm bg-paper border border-line rounded-md text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink sm:w-64 transition-colors" />
-                    <button type="submit"
-                        class="px-5 py-2.5 text-sm font-medium bg-ink text-paper rounded-md hover:bg-signal transition-colors cursor-pointer whitespace-nowrap">
-                        Notify me
-                    </button>
-                </form>
+                <div class="w-full md:w-auto">
+                    <!-- Replace action URL with Formspree, Basin, or your own API endpoint -->
+                    <form id="notify-form" action="#" method="POST"
+                        class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                        <label for="email" class="sr-only">Email address</label>
+                        <input id="email" name="email" type="email" required autocomplete="email" inputmode="email"
+                            placeholder="you@domain.com"
+                            class="px-3.5 py-2.5 text-sm bg-paper border border-line rounded-md text-ink placeholder:text-muted/70 focus:outline-none focus:border-ink sm:w-64 transition-colors" />
+                        <button type="submit"
+                            class="px-5 py-2.5 text-sm font-medium bg-ink text-paper rounded-md hover:bg-signal transition-colors cursor-pointer whitespace-nowrap">
+                            Notify me
+                        </button>
+                    </form>
+                    <p id="notify-status" role="status" aria-live="polite"
+                        class="hidden mt-2.5 text-xs font-mono text-muted"></p>
+                </div>
             </div>
         </section>
     </main>
@@ -220,11 +233,25 @@
             <span>© 2026 AIRPATH.APP</span>
             <div class="flex items-center gap-6">
                 <a href="mailto:hello@airpath.app" class="hover:text-ink transition-colors">CONTACT</a>
-                <a href="https://github.com/Ximoromero6" target="_blank" rel="noopener noreferrer"
+                <a href="https://ximoromero.es/" target="_blank" rel="noopener noreferrer"
                     class="hover:text-ink transition-colors">BUILT BY XIMO</a>
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var form = document.getElementById('notify-form');
+            var status = document.getElementById('notify-status');
+            if (!form || !status) return;
+            form.addEventListener('submit', function (event) {
+                if (form.getAttribute('action') !== '#') return;
+                event.preventDefault();
+                status.textContent = 'Waitlist signup is not live yet — email hello@airpath.app for early access.';
+                status.classList.remove('hidden');
+            });
+        })();
+    </script>
 
 </body>
 
